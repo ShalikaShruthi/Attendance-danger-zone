@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Danger Zone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1> Attendance Danger Zone</h1>
+    <p class="subtitle">know exactly how cooked you are</p>
+  </header>
+
+  <main>
+
+    <section class="summary-row" id="summary-row">
+      <div class="stat-card">
+        <div class="stat-val" id="avg-pct">—</div>
+        <div class="stat-lbl">overall avg</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="safe-count">—</div>
+        <div class="stat-lbl">subjects safe</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="danger-count">—</div>
+        <div class="stat-lbl">subjects cooked</div>
+      </div>
+    </section>
+
+    <section id="subjects-list"></section>
+
+    <button class="add-btn" id="add-btn">+ add subject</button>
+
+    <div class="divider"></div>
+
+    <section class="roast-section">
+      <div class="roast-box">
+        <div class="roast-label"> today's roast</div>
+        <div class="roast-text" id="roast-text">
+          hit "roast me" to receive your daily dose of academic shame.
+        </div>
+      </div>
+      <button class="roast-btn" id="roast-btn"> roast me</button>
+    </section>
+
+  </main>
+
+  <script src="roasts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

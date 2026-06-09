@@ -1,0 +1,315 @@
+/* ── reset & base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0f0f0f;
+  --surface:   #1a1a1a;
+  --surface2:  #242424;
+  --border:    #2e2e2e;
+  --text:      #e8e8e8;
+  --muted:     #888;
+  --green:     #4ade80;
+  --green-bg:  #14301f;
+  --amber:     #fbbf24;
+  --amber-bg:  #2d2107;
+  --red:       #f87171;
+  --red-bg:    #2d1010;
+  --crimson:   #ff4444;
+  --crimson-bg:#330a0a;
+  --radius:    10px;
+  --radius-lg: 14px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+/* ── header ───────────────────────────────────────────── */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ── main container ───────────────────────────────────── */
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── summary cards ────────────────────────────────────── */
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.stat-val {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.stat-lbl {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── subject card ─────────────────────────────────────── */
+#subjects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subject-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  transition: border-color 0.2s;
+}
+
+.subject-card:hover {
+  border-color: #444;
+}
+
+.subject-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.subject-name {
+  flex: 1;
+  min-width: 120px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 4px 2px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.subject-name:focus {
+  border-bottom-color: #666;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.input-group label {
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.num-input {
+  width: 56px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 4px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.num-input:focus {
+  border-color: #666;
+}
+
+.slash {
+  font-size: 1.2rem;
+  color: var(--muted);
+  padding-top: 14px;
+}
+
+.pct-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.badge-safe    { background: var(--green-bg);   color: var(--green); }
+.badge-warning { background: var(--amber-bg);   color: var(--amber); }
+.badge-danger  { background: var(--red-bg);     color: var(--red); }
+.badge-dead    { background: var(--crimson-bg); color: var(--crimson); }
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 4px;
+  line-height: 1;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  margin-left: auto;
+}
+
+.remove-btn:hover {
+  color: var(--red);
+  background: var(--red-bg);
+}
+
+/* ── progress bar ─────────────────────────────────────── */
+.bar-track {
+  height: 6px;
+  background: var(--surface2);
+  border-radius: 3px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* ── verdict text ─────────────────────────────────────── */
+.verdict {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.verdict.v-safe    { color: var(--green); }
+.verdict.v-warning { color: var(--amber); }
+.verdict.v-danger  { color: var(--red); }
+.verdict.v-dead    { color: var(--crimson); }
+
+/* ── add subject button ───────────────────────────────── */
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.add-btn:hover {
+  border-color: #555;
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* ── divider ──────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 8px 0;
+}
+
+/* ── roast section ────────────────────────────────────── */
+.roast-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roast-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  min-height: 90px;
+}
+
+.roast-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.roast-text {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.roast-text.placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.roast-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.roast-btn:hover {
+  background: var(--surface2);
+  border-color: #555;
+}
+
+.roast-btn:active {
+  transform: scale(0.98);
+}
+
+/* ── responsive ───────────────────────────────────────── */
+@media (max-width: 480px) {
+  header h1 { font-size: 1.4rem; }
+  .subject-top { gap: 8px; }
+  .num-input { width: 48px; }
+}
